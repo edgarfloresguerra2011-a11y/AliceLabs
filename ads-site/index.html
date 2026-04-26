@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="google-site-verification" content="googlecfd72b7c796e2ead" />
+<title>AliceLabs × Bid On Energy | Authorized Affiliate Partner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          "primary": "#BB0C37",
+          "primary-container": "#DF2F4D",
+          "on-primary": "#ffffff",
+          "secondary": "#5b5e68",
+          "tertiary": "#515f6d",
+          "surface": "#f8f9fa",
+          "surface-container-lowest": "#ffffff",
+          "surface-container-low": "#f3f4f5",
+          "surface-container": "#edeeef",
+          "surface-container-high": "#e7e8e9",
+          "surface-container-highest": "#e1e3e4",
+          "on-surface": "#191c1d",
+          "outline-variant": "#e3bdbe",
+          "secondary-container": "#dcdfea",
+        },
+        borderRadius: {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "2xl": "1rem",
+          "3xl": "1.5rem",
+          "full": "9999px",
+        },
+        fontFamily: {
+          sans: ["Plus Jakarta Sans", "sans-serif"],
+        }
+      }
+    }
+  }
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f8f9fa; color: #191c1d; }
+
+  .glass-nav {
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: 0 4px 32px rgba(25,28,29,0.05);
+  }
+
+  .hero-bg {
+    background: linear-gradient(135deg, #0d0f10 0%, #1a0007 55%, #2b0010 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 80% 40%, rgba(187,12,55,0.18) 0%, transparent 70%);
+  }
+  .hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 40% 50% at 15% 80%, rgba(223,47,77,0.10) 0%, transparent 60%);
+  }
+
+  .grid-lines {
+    position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .pill-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(187,12,55,0.12);
+    border: 1px solid rgba(187,12,55,0.25);
+    color: #DF2F4D;
+    padding: 6px 14px; border-radius: 9999px;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+
+  .cta-primary {
+    background: linear-gradient(135deg, #BB0C37 0%, #DF2F4D 100%);
+    color: #fff; font-weight: 700;
+    padding: 14px 32px; border-radius: 8px;
+    transition: opacity 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 8px;
+    box-shadow: 0 8px 24px rgba(187,12,55,0.30);
+  }
+  .cta-primary:hover { opacity: 0.92; transform: translateY(-1px); }
+
+  .cta-ghost {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.18);
+    color: #fff; font-weight: 600;
+    padding: 14px 32px; border-radius: 8px;
+    transition: background 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+    backdrop-filter: blur(8px);
+  }
+  .cta-ghost:hover { background: rgba(255,255,255,0.14); }
+
+  .stat-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 12px; padding: 28px 24px;
+    backdrop-filter: blur(12px);
+  }
+
+  .section-overline {
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: #BB0C37;
+  }
+
+  .step-num {
+    font-size: 3.5rem; font-weight: 800; line-height: 1;
+    color: #e7e8e9; letter-spacing: -0.03em;
+  }
+
+  .affiliate-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px 18px;
+    box-shadow: 0 2px 16px rgba(25,28,29,0.06);
+  }
+
+  .highlight-box {
+    border-left: 3px solid #BB0C37;
+    padding-left: 20px;
+  }
+
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+  .material-symbols-outlined.filled {
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+
+  .market-chip {
+    background: #f3f4f5;
+    border-radius: 9999px;
+    padding: 4px 12px;
+    font-size: 0.72rem; font-weight: 600; color: #5b5e68;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.6s ease both; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.22s; }
+  .delay-3 { animation-delay: 0.34s; }
+  .delay-4 { animation-delay: 0.46s; }
+
+  .divider-dot {
+    width: 4px; height: 4px; border-radius: 50%; background: #BB0C37; display: inline-block;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="glass-nav fixed top-0 w-full z-50">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <span class="text-lg font-extrabold tracking-tighter text-on-surface">AliceLabs</span>
+      <span class="text-surface-container-high font-light text-lg">×</span>
+      <span class="text-lg font-extrabold tracking-tighter text-primary">Bid On Energy</span>
+    </div>
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#how-it-works" class="text-sm font-medium text-secondary hover:text-on-surface transition-colors">How It Works</a>
+      <a href="#markets" class="text-sm font-medium text-secondary hover:text-on-surface transition-colors">Markets</a>
+      <a href="#about" class="text-sm font-medium text-secondary hover:text-on-surface transition-colors">About Us</a>
+      <a href="#contact" class="cta-primary text-sm" style="padding: 10px 22px; box-shadow: none;">Get a Quote</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero-bg min-h-[88vh] flex items-center pt-20">
+  <div class="grid-lines"></div>
+  <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 w-full py-20">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div>
+        <div class="pill-badge fade-up mb-6">
+          <span class="material-symbols-outlined filled" style="font-size:14px;">verified</span>
+          Authorized Affiliate Partner
+        </div>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-[1.08] tracking-tight mb-6 fade-up delay-1">
+          Lower Your Business<br/>Energy Costs.<br/>
+          <span style="background: linear-gradient(90deg, #DF2F4D, #ff6b6b); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">We Do the Work.</span>
+        </h1>
+        <p class="text-lg text-slate-300 mb-10 leading-relaxed font-light max-w-lg fade-up delay-2">
+          As an official affiliate of <strong class="text-white font-semibold">Bid On Energy</strong>, AliceLabs connects your business to an auction-driven platform that pits every qualified supplier in your market against each other — so you always get the lowest commercial electricity and natural gas rate available.
+        </p>
+        <div class="flex flex-wrap gap-4 fade-up delay-3">
+          <a href="#contact" class="cta-primary">
+            Compare My Rate
+            <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
+          </a>
+          <a href="#how-it-works" class="cta-ghost">
+            See How It Works
+          </a>
+        </div>
+      </div>
+
+      <!-- Stats column -->
+      <div class="grid grid-cols-2 gap-4 fade-up delay-4">
+        <div class="stat-card col-span-2">
+          <div class="section-overline mb-3">Typical Client Result</div>
+          <div class="text-4xl font-black text-white mb-1">25–40%</div>
+          <div class="text-slate-400 text-sm">below utility default supply rates, based on Bid On Energy's market analysis across 12 deregulated states</div>
+        </div>
+        <div class="stat-card">
+          <div class="text-3xl font-black text-white mb-1">12+</div>
+          <div class="text-slate-400 text-sm">competing suppliers bidding on your account</div>
+        </div>
+        <div class="stat-card">
+          <div class="text-3xl font-black text-white mb-1">~2 min</div>
+          <div class="text-slate-400 text-sm">to initiate competitive bidding process</div>
+        </div>
+        <div class="stat-card col-span-2">
+          <div class="section-overline mb-3">Deregulated Markets Covered</div>
+          <div class="flex flex-wrap gap-2 mt-2">
+            <span class="market-chip" style="background:rgba(255,255,255,0.08);color:#ccc;">Texas</span>
+            <span class="market-chip" style="background:rgba(255,255,255,0.08);color:#ccc;">New York</span>
+            <span class="market-chip" style="background:rgba(255,255,255,0.08);color:#ccc;">Pennsylvania</span>
+            <span class="market-chip" style="background:rgba(255,255,255,0.08);color:#ccc;">Ohio</span>
+            <span class="market-chip" style="background:rgba(255,255,255,0.08);color:#ccc;">New Jersey</span>
+            <span class="market-chip" style="background:rgba(255,255,255,0.08);color:#ccc;">Illinois</span>
+            <span class="market-chip" style="background:rgba(255,255,255,0.08);color:#ccc;">Maryland</span>
+            <span class="market-chip" style="background:rgba(255,255,255,0.08);color:#ccc;">Massachusetts</span>
+            <span class="market-chip" style="background:rgba(255,255,255,0.08);color:#ccc;">+ more</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- AFFILIATE BANNER -->
+<div class="bg-white border-b border-surface-container-high py-5">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col md:flex-row items-center justify-between gap-6">
+    <div class="flex items-center gap-4">
+      <div class="affiliate-badge">
+        <span class="material-symbols-outlined filled text-primary" style="font-size:20px;">handshake</span>
+        <div>
+          <div class="text-xs font-bold text-on-surface">AliceLabs LLC</div>
+          <div class="text-xs text-secondary">Bid On Energy Affiliate</div>
+        </div>
+      </div>
+      <div class="hidden md:block divider-dot"></div>
+      <p class="text-sm text-secondary max-w-xl">
+        This page serves as the official affiliate presentation of AliceLabs LLC in its capacity as an authorized referral partner of <strong class="text-on-surface">Bid On Energy (BidOnEnergy.org)</strong>, a licensed commercial energy broker operating in all deregulated U.S. states.
+      </p>
+    </div>
+    <a href="https://bidonenergy.org" target="_blank" class="text-xs font-semibold text-primary hover:underline whitespace-nowrap">bidonenergy.org →</a>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works" class="py-24 bg-surface">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="max-w-2xl mb-16">
+      <div class="section-overline mb-3">The Process</div>
+      <h2 class="text-4xl font-extrabold text-on-surface tracking-tight mb-4">How We Save Your Business Money</h2>
+      <p class="text-secondary leading-relaxed">Bid On Energy's auction model is fundamentally different from calling a single supplier. Transparency forces margins down. Here's exactly what happens from first contact to locked-in savings.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Step 1 -->
+      <div class="bg-white rounded-2xl p-8" style="box-shadow: 0 2px 16px rgba(25,28,29,0.05);">
+        <div class="step-num mb-4">01</div>
+        <h3 class="text-lg font-bold text-on-surface mb-3">Submit Your Utility Bill</h3>
+        <p class="text-sm text-secondary leading-relaxed">Share your current utility bill with AliceLabs. We build a precise load profile that every supplier bids against — apples-to-apples.</p>
+        <div class="mt-6 flex items-center gap-2 text-primary text-xs font-bold uppercase tracking-widest">
+          <span class="material-symbols-outlined" style="font-size:16px;">receipt_long</span> 2 minutes
+        </div>
+      </div>
+      <!-- Step 2 -->
+      <div class="bg-white rounded-2xl p-8" style="box-shadow: 0 2px 16px rgba(25,28,29,0.05);">
+        <div class="step-num mb-4">02</div>
+        <h3 class="text-lg font-bold text-on-surface mb-3">Competitive Auction</h3>
+        <p class="text-sm text-secondary leading-relaxed">Bid On Energy's AI platform simultaneously solicits competing bids from every qualified supplier in your market. No exclusives, no hidden markups.</p>
+        <div class="mt-6 flex items-center gap-2 text-primary text-xs font-bold uppercase tracking-widest">
+          <span class="material-symbols-outlined" style="font-size:16px;">gavel</span> Same day
+        </div>
+      </div>
+      <!-- Step 3 -->
+      <div class="bg-white rounded-2xl p-8 relative overflow-hidden" style="box-shadow: 0 2px 16px rgba(25,28,29,0.05);">
+        <div class="absolute top-0 right-0 w-1 h-full" style="background: linear-gradient(180deg, #BB0C37, #DF2F4D);"></div>
+        <div class="step-num mb-4" style="color: #e3bdbe;">03</div>
+        <h3 class="text-lg font-bold text-on-surface mb-3">You Choose the Best Offer</h3>
+        <p class="text-sm text-secondary leading-relaxed">Review side-by-side offers: fixed, variable, indexed, and green contracts. AliceLabs guides you through the comparison — no obligation to commit.</p>
+        <div class="mt-6 flex items-center gap-2 text-primary text-xs font-bold uppercase tracking-widest">
+          <span class="material-symbols-outlined" style="font-size:16px;">compare</span> Your decision
+        </div>
+      </div>
+      <!-- Step 4 -->
+      <div class="bg-white rounded-2xl p-8" style="box-shadow: 0 2px 16px rgba(25,28,29,0.05);">
+        <div class="step-num mb-4">04</div>
+        <h3 class="text-lg font-bold text-on-surface mb-3">Lock In & Monitor</h3>
+        <p class="text-sm text-secondary leading-relaxed">Contract execution — zero service interruption. Post-contract monitoring ensures billing accuracy and flags future market opportunities.</p>
+        <div class="mt-6 flex items-center gap-2 text-primary text-xs font-bold uppercase tracking-widest">
+          <span class="material-symbols-outlined" style="font-size:16px;">monitoring</span> Ongoing
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY BIDDING BEATS SHOPPING -->
+<section id="markets" class="py-24 bg-surface-container-low">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div>
+        <div class="section-overline mb-3">The Market Advantage</div>
+        <h2 class="text-4xl font-extrabold text-on-surface tracking-tight mb-6">Why Auction Beats Shopping Around</h2>
+        <div class="space-y-8">
+          <div class="highlight-box">
+            <h3 class="font-bold text-on-surface mb-2">Utility Default = Overpaying</h3>
+            <p class="text-sm text-secondary leading-relaxed">Businesses on default utility supply rates pay 25–40% more than the best available market rate — often without knowing a competitive alternative exists.</p>
+          </div>
+          <div class="highlight-box">
+            <h3 class="font-bold text-on-surface mb-2">Competitive Bidding Forces Better Margins</h3>
+            <p class="text-sm text-secondary leading-relaxed">When suppliers know they're competing in real-time against every other qualified provider in your market, they submit their sharpest pricing. That pressure benefits you directly.</p>
+          </div>
+          <div class="highlight-box">
+            <h3 class="font-bold text-on-surface mb-2">Timing Matters — We Know When to Lock In</h3>
+            <p class="text-sm text-secondary leading-relaxed">The best window for 2026 contracts is during shoulder seasons (spring and early fall). Bid On Energy's market indicators tell you exactly when spot prices and futures align for maximum savings.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contract types -->
+      <div class="space-y-4">
+        <div class="bg-white rounded-2xl p-7 flex items-start gap-5" style="box-shadow: 0 2px 16px rgba(25,28,29,0.05);">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, #BB0C37, #DF2F4D);">
+            <span class="material-symbols-outlined text-white" style="font-size:18px;">lock</span>
+          </div>
+          <div>
+            <div class="font-bold text-on-surface mb-1">Fixed-Rate Contract</div>
+            <p class="text-sm text-secondary">Set price per kWh for the contract term. Budget certainty regardless of market swings. Best for businesses prioritizing predictability.</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-7 flex items-start gap-5" style="box-shadow: 0 2px 16px rgba(25,28,29,0.05);">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, #515f6d, #6a7886);">
+            <span class="material-symbols-outlined text-white" style="font-size:18px;">trending_up</span>
+          </div>
+          <div>
+            <div class="font-bold text-on-surface mb-1">Variable-Rate Contract</div>
+            <p class="text-sm text-secondary">Rate fluctuates with market conditions. Can outperform fixed rates during periods of low demand — carries more exposure to price spikes.</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-7 flex items-start gap-5" style="box-shadow: 0 2px 16px rgba(25,28,29,0.05);">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, #2e7d32, #43a047);">
+            <span class="material-symbols-outlined text-white" style="font-size:18px;">eco</span>
+          </div>
+          <div>
+            <div class="font-bold text-on-surface mb-1">Green Energy Contract</div>
+            <p class="text-sm text-secondary">Sourced from renewable suppliers. Supports RECs (Renewable Energy Certificates) and reduces your business's carbon footprint — available in all covered markets.</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-7 flex items-start gap-5" style="box-shadow: 0 2px 16px rgba(25,28,29,0.05);">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, #5b5e68, #434750);">
+            <span class="material-symbols-outlined text-white" style="font-size:18px;">show_chart</span>
+          </div>
+          <div>
+            <div class="font-bold text-on-surface mb-1">Index-Based Contract</div>
+            <p class="text-sm text-secondary">Tied to a benchmark like NYMEX natural gas futures. Transparent pricing that tracks the market — ideal for sophisticated buyers comfortable with index exposure.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT ALICE LABS -->
+<section id="about" class="py-24 bg-surface">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <!-- Left: About -->
+      <div class="bg-white rounded-3xl p-10 lg:p-14" style="box-shadow: 0 12px 48px rgba(25,28,29,0.07);">
+        <div class="section-overline mb-4">About AliceLabs</div>
+        <h2 class="text-3xl font-extrabold text-on-surface tracking-tight mb-6">Your Technology Partner for Energy Savings</h2>
+        <p class="text-secondary leading-relaxed mb-6">
+          AliceLabs LLC is a U.S.-registered software and technology services company. As a Bid On Energy affiliate, we bring our client base — businesses across a range of industries — access to commercial energy procurement tools that were previously reserved for large enterprises.
+        </p>
+        <p class="text-secondary leading-relaxed mb-8">
+          We handle the process end-to-end: analyzing your utility bills, submitting to the Bid On Energy auction platform, presenting your options clearly, and supporting the transition. There are no hidden fees to work with us — our model runs on the affiliate program's referral structure.
+        </p>
+        <div class="space-y-3">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined filled text-emerald-500" style="font-size:20px;">check_circle</span>
+            <span class="text-sm text-on-surface font-medium">No cost to submit a quote request</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined filled text-emerald-500" style="font-size:20px;">check_circle</span>
+            <span class="text-sm text-on-surface font-medium">No obligation — compare before you commit</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined filled text-emerald-500" style="font-size:20px;">check_circle</span>
+            <span class="text-sm text-on-surface font-medium">Zero service interruption when switching</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined filled text-emerald-500" style="font-size:20px;">check_circle</span>
+            <span class="text-sm text-on-surface font-medium">Covers electricity and natural gas</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined filled text-emerald-500" style="font-size:20px;">check_circle</span>
+            <span class="text-sm text-on-surface font-medium">All deregulated U.S. states — plus Canada</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Who is this for -->
+      <div>
+        <div class="section-overline mb-4">Who This Is For</div>
+        <h2 class="text-3xl font-extrabold text-on-surface tracking-tight mb-6">From Small Business to Industrial Scale</h2>
+        <p class="text-secondary mb-8 leading-relaxed">If your business operates in a deregulated state and pays a monthly utility bill, you are likely overpaying. Bid On Energy's auction platform is effective regardless of consumption size — from a small retail location to a large commercial facility.</p>
+
+        <div class="space-y-4">
+          <div class="flex items-center justify-between py-4" style="border-bottom: 1px solid #f3f4f5;">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-secondary" style="font-size:20px;">store</span>
+              <span class="text-sm font-semibold text-on-surface">Small Business</span>
+            </div>
+            <span class="market-chip">Under $5K / mo</span>
+          </div>
+          <div class="flex items-center justify-between py-4" style="border-bottom: 1px solid #f3f4f5;">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-secondary" style="font-size:20px;">business</span>
+              <span class="text-sm font-semibold text-on-surface">Mid-Market</span>
+            </div>
+            <span class="market-chip">$5K–$10K / mo</span>
+          </div>
+          <div class="flex items-center justify-between py-4" style="border-bottom: 1px solid #f3f4f5;">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-secondary" style="font-size:20px;">factory</span>
+              <span class="text-sm font-semibold text-on-surface">Industrial / Commercial</span>
+            </div>
+            <span class="market-chip">Over $10K / mo</span>
+          </div>
+          <div class="flex items-center justify-between py-4">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-secondary" style="font-size:20px;">account_balance</span>
+              <span class="text-sm font-semibold text-on-surface">Government / Municipal</span>
+            </div>
+            <span class="market-chip">All scales</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<section id="contact" class="hero-bg py-24 relative overflow-hidden">
+  <div class="grid-lines"></div>
+  <div class="relative z-10 max-w-3xl mx-auto px-6 lg:px-10 text-center">
+    <div class="pill-badge mb-6 mx-auto" style="width: fit-content;">
+      <span class="material-symbols-outlined filled" style="font-size:14px;">bolt</span>
+      No Obligation. Free to Compare.
+    </div>
+    <h2 class="text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-6">
+      Ready to See Your Actual Savings?
+    </h2>
+    <p class="text-slate-300 text-lg mb-10 leading-relaxed">
+      Send us your latest utility bill. AliceLabs will submit it directly through the Bid On Energy auction and bring you a side-by-side comparison of every supplier competing for your contract — usually within the same business day.
+    </p>
+    <div class="grid md:grid-cols-3 gap-4 mb-10 text-left">
+      <div class="stat-card">
+        <div class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Email</div>
+        <a href="mailto:support@alicelabs.us" class="text-white font-semibold text-sm hover:text-primary-container transition-colors">support@alicelabs.us</a>
+      </div>
+      <div class="stat-card">
+        <div class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Platform</div>
+        <a href="https://bidonenergy.org" target="_blank" class="text-white font-semibold text-sm hover:text-primary-container transition-colors">bidonenergy.org</a>
+      </div>
+      <div class="stat-card">
+        <div class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Direct (Bid On Energy)</div>
+        <a href="tel:3023608110" class="text-white font-semibold text-sm hover:text-primary-container transition-colors">(302) 360-8110</a>
+      </div>
+    </div>
+    <a href="mailto:support@alicelabs.us?subject=Energy Quote Request — Bid On Energy Affiliate" class="cta-primary text-base">
+      Request My Energy Quote
+      <span class="material-symbols-outlined" style="font-size:20px;">send</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-on-surface py-10">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col md:flex-row items-center justify-between gap-6">
+    <div>
+      <div class="text-white font-bold mb-1">AliceLabs LLC</div>
+      <div class="text-slate-500 text-xs">Authorized Affiliate — Bid On Energy (BidOnEnergy.org)</div>
+    </div>
+    <div class="text-slate-500 text-xs text-center">
+      AliceLabs LLC is an independent affiliate. Bid On Energy is a registered trademark of its respective owners.<br/>
+      Energy rates and savings vary by market, utility zone, and contract terms.
+    </div>
+    <div class="text-slate-500 text-xs">© 2026 AliceLabs LLC. All rights reserved.</div>
+  </div>
+</footer>
+
+</body>
+</html>

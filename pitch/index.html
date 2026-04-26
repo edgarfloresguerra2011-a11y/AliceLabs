@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>AliceLabs LLC — Inversión 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.3/chart.umd.min.js"></script>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --w:#fff;--off:#f7f6f2;--lt:#ede9e0;
+  --ink:#0f0e17;--mid:#6b6780;--faint:#a09caf;
+  --v:#7c3aed;--vl:#a78bfa;--vll:#ede9fe;
+  --e:#059669;--el:#34d399;--ell:#d1fae5;
+  --a:#d97706;--al:#fbbf24;--all:#fef3c7;
+  --c:#e11d48;--cl:#fb7185;--cll:#ffe4e6;
+  --s:#0284c7;--sl:#38bdf8;--sll:#e0f2fe;
+  --bd:#e8e4dc;--sh:0 2px 16px rgba(15,14,23,.07);--shl:0 8px 40px rgba(15,14,23,.12);
+}
+html{scroll-behavior:smooth;}
+body{background:var(--w);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden;font-size:15px;line-height:1.6;}
+a{color:inherit;text-decoration:none;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:var(--off);}::-webkit-scrollbar-thumb{background:var(--vl);border-radius:4px;}
+</style>
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:9000;height:58px;display:flex;align-items:center;padding:0 18px;gap:10px;background:rgba(255,255,255,.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--bd);transition:box-shadow .3s;}
+nav.scrolled{box-shadow:var(--sh);}
+.nl{font-family:'Syne',sans-serif;font-weight:800;font-size:17px;flex:1;}
+.nl em{color:var(--v);font-style:normal;}
+.nlinks{display:none;gap:2px;}
+@media(min-width:860px){.nlinks{display:flex;}}
+.nlinks a{font-size:12px;font-weight:500;color:var(--mid);padding:6px 11px;border-radius:8px;transition:.2s;}
+.nlinks a:hover,.nlinks a.act{color:var(--v);background:var(--vll);}
+.ncta{display:inline-flex;align-items:center;background:var(--v);color:#fff;font-size:13px;font-weight:700;padding:9px 16px;border-radius:10px;transition:.25s;white-space:nowrap;}
+.ncta:hover{background:#6d28d9;transform:translateY(-1px);}
+.ham{display:flex;flex-direction:column;gap:5px;cursor:pointer;padding:8px;background:none;border:none;}
+.ham span{display:block;width:21px;height:2px;background:var(--ink);border-radius:2px;transition:.3s;}
+@media(min-width:860px){.ham{display:none;}}
+.mob{display:none;position:fixed;top:58px;left:0;right:0;bottom:0;background:rgba(255,255,255,.99);backdrop-filter:blur(20px);z-index:8999;flex-direction:column;padding:24px;gap:2px;overflow-y:auto;}
+.mob.open{display:flex;}
+.mob a{font-size:17px;font-weight:600;color:var(--mid);padding:14px 0;border-bottom:1px solid var(--bd);}
+.mob a:last-child{border:none;color:var(--v);font-weight:800;}
+.mob a:hover{color:var(--v);}
+/* LAYOUT */
+.sec{padding:64px 18px;}
+@media(min-width:640px){.sec{padding:80px 40px;}}
+@media(min-width:1024px){.sec{padding:96px 80px;}}
+.inn{max-width:1080px;margin:0 auto;}
+.sec-off{background:var(--off);}.sec-dk{background:var(--ink);color:#fff;}
+/* GRID */
+.g2{display:grid;grid-template-columns:1fr;gap:14px;}
+.g3{display:grid;grid-template-columns:1fr;gap:12px;}
+.g4{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media(min-width:600px){.g2{grid-template-columns:1fr 1fr;}.g3{grid-template-columns:1fr 1fr;}}
+@media(min-width:900px){.g3{grid-template-columns:1fr 1fr 1fr;}.g4{grid-template-columns:repeat(4,1fr);}}
+/* TYPOGRAPHY */
+.lbl{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--faint);margin-bottom:6px;}
+.lbl-d{color:rgba(255,255,255,.35);}
+.h1{font-family:'Syne',sans-serif;font-size:clamp(34px,8vw,74px);font-weight:800;line-height:1.0;letter-spacing:-2px;}
+.h2{font-family:'Syne',sans-serif;font-size:clamp(24px,5vw,46px);font-weight:800;line-height:1.05;letter-spacing:-1.5px;margin-bottom:8px;}
+.grad{background:linear-gradient(135deg,var(--v),var(--e));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.sub{font-size:clamp(14px,2.2vw,17px);color:var(--mid);line-height:1.7;max-width:580px;margin-bottom:24px;}
+.sub-d{color:rgba(255,255,255,.55);}
+.dvd{width:44px;height:3px;border-radius:2px;margin:10px 0 18px;}
+.dv{background:var(--v);}.de{background:var(--e);}.da{background:var(--a);}
+/* PILLS */
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:5px 13px;border-radius:100px;margin-bottom:12px;}
+.pv{background:var(--vll);color:var(--v);}.pe{background:var(--ell);color:var(--e);}
+.pa{background:var(--all);color:var(--a);}.pc{background:var(--cll);color:var(--c);}
+.pd{background:rgba(255,255,255,.08);color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.15);}
+/* TAGS */
+.tag{display:inline-block;padding:3px 8px;border-radius:100px;font-size:10px;font-weight:700;margin:2px;}
+.tv{background:var(--vll);color:var(--v);}.te{background:var(--ell);color:var(--e);}
+.ta{background:var(--all);color:var(--a);}.tc{background:var(--cll);color:var(--c);}.ts{background:var(--sll);color:var(--s);}
+/* CARDS */
+.card{background:var(--w);border:1px solid var(--bd);border-radius:16px;padding:20px;box-shadow:var(--sh);transition:all .3s;}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shl);border-color:var(--vll);}
+.card-v{border-color:#c4b5fd;background:#faf5ff;}.card-e{border-color:#6ee7b7;background:#f0fdf4;}
+.card-a{border-color:#fde68a;background:#fffbeb;}
+.card-dk{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;}
+.card-dk:hover{border-color:rgba(124,58,237,.5);background:rgba(124,58,237,.08);}
+/* BTNS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 20px;border-radius:11px;font-size:14px;font-weight:700;transition:.25s;cursor:pointer;border:none;}
+.btn-v{background:var(--v);color:#fff;}.btn-v:hover{background:#6d28d9;transform:translateY(-2px);box-shadow:0 8px 24px rgba(109,40,217,.3);}
+.btn-e{background:var(--e);color:#fff;}.btn-e:hover{background:#047857;transform:translateY(-2px);}
+.btn-o{background:#fff;border:2px solid var(--bd);color:var(--ink);}.btn-o:hover{border-color:var(--v);color:var(--v);}
+.btn-wa{background:#25d366;color:#fff;}.btn-wa:hover{background:#16a34a;transform:translateY(-2px);}
+.btn-w{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);}.btn-w:hover{background:rgba(255,255,255,.2);}
+.btn-full{width:100%;}
+/* HERO */
+#hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:78px 18px 48px;background:var(--off);position:relative;overflow:hidden;}
+@media(min-width:640px){#hero{padding:90px 40px 60px;}}
+@media(min-width:1024px){#hero{padding:100px 80px 80px;}}
+.hbg{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.3;}
+.b1{width:500px;height:500px;background:radial-gradient(circle,#c4b5fd,transparent);top:-15%;right:-10%;animation:bf 9s ease-in-out infinite;}
+.b2{width:350px;height:350px;background:radial-gradient(circle,#6ee7b7,transparent);bottom:0;left:-8%;animation:bf 7s ease-in-out infinite 2s;}
+.b3{width:280px;height:280px;background:radial-gradient(circle,#fde68a,transparent);top:30%;right:15%;animation:bf 11s ease-in-out infinite 4s;}
+@keyframes bf{0%,100%{transform:scale(1) translate(0,0);}50%{transform:scale(1.1) translate(-10px,-15px);}}
+.hinn{position:relative;z-index:1;max-width:1080px;margin:0 auto;width:100%;}
+.hlay{display:grid;grid-template-columns:1fr;gap:0;}
+@media(min-width:900px){.hlay{grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;}}
+.heyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--bd);border-radius:100px;padding:6px 14px 6px 8px;margin-bottom:18px;box-shadow:var(--sh);font-size:12px;color:var(--mid);font-weight:500;}
+.hdot{width:8px;height:8px;background:var(--e);border-radius:50%;animation:blink 2s infinite;flex-shrink:0;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+.hbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;}
+.hstats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px;}
+@media(min-width:480px){.hstats{grid-template-columns:repeat(4,1fr);}}
+.hs{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:14px 10px;text-align:center;box-shadow:var(--sh);}
+.hs-n{font-family:'Space Mono',monospace;font-size:clamp(18px,4vw,26px);font-weight:700;line-height:1.1;}
+.hs-l{font-size:11px;color:var(--mid);margin-top:3px;font-weight:500;}
+/* Hero vis */
+.hright{display:none;}
+@media(min-width:900px){.hright{display:flex;flex-direction:column;gap:12px;}}
+.vis{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:16px;box-shadow:var(--shl);}
+.vlbl{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--faint);margin-bottom:8px;}
+.brow{display:flex;gap:6px;flex-wrap:wrap;}
+.bch{padding:4px 10px;border-radius:100px;font-size:11px;font-weight:700;}
+.bv{background:var(--vll);color:var(--v);}.be{background:var(--ell);color:var(--e);}
+.ba{background:var(--all);color:var(--a);}.bs{background:var(--sll);color:var(--s);}
+.pdxbar{height:8px;background:var(--lt);border-radius:4px;overflow:hidden;margin:6px 0;}
+.pdxfill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--v),var(--e));width:0;transition:width 2s cubic-bezier(.16,1,.3,1);}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;}
+@media(min-width:900px){.hgrid{display:none;}}
+@keyframes fa{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+/* TICKER */
+.twrap{background:var(--ink);padding:11px 0;overflow:hidden;}
+.ticker{display:flex;gap:32px;animation:tk 22s linear infinite;white-space:nowrap;width:max-content;}
+.ticker:hover{animation-play-state:paused;}
+@keyframes tk{to{transform:translateX(-50%);}}
+.ti{font-family:'Space Mono',monospace;font-size:11px;color:rgba(255,255,255,.45);display:inline-flex;align-items:center;gap:8px;}
+.ti::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--vl);flex-shrink:0;}
+/* FEATURE ICON */
+.ficon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:12px;}
+.fi-v{background:var(--vll);}.fi-e{background:var(--ell);}.fi-a{background:var(--all);}.fi-c{background:var(--cll);}.fi-s{background:var(--sll);}
+/* CAROUSEL */
+.swout{overflow:hidden;margin:0 -18px;}
+@media(min-width:640px){.swout{margin:0 -40px;}}
+@media(min-width:1024px){.swout{margin:0 -80px;}}
+.sw{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 18px 18px;scrollbar-width:none;}
+.sw::-webkit-scrollbar{display:none;}
+.swslide{flex:0 0 270px;scroll-snap-align:start;}
+@media(min-width:480px){.swslide{flex:0 0 290px;}}
+@media(min-width:768px){.swslide{flex:0 0 310px;}}
+.swnav{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px;}
+.swbtn{width:34px;height:34px;border-radius:50%;border:2px solid var(--bd);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--mid);transition:.2s;}
+.swbtn:hover{border-color:var(--v);color:var(--v);}
+.swdots{display:flex;gap:6px;}
+.swdot{width:8px;height:8px;border-radius:100px;background:var(--bd);border:none;cursor:pointer;transition:.3s;padding:0;}
+.swdot.on{background:var(--v);width:22px;}
+/* PRICE */
+.pbox{background:var(--off);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin-top:10px;}
+.psetup{font-family:'Space Mono',monospace;font-size:10px;color:var(--faint);margin-bottom:2px;}
+.pnum{font-family:'Space Mono',monospace;font-size:26px;font-weight:700;color:var(--v);line-height:1;}
+.pmo{font-family:'Space Mono',monospace;font-size:20px;font-weight:700;color:var(--e);}
+.pper{font-size:11px;color:var(--faint);margin-top:2px;}
+.kill{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:600;background:rgba(225,29,72,.07);color:var(--c);border:1px solid rgba(225,29,72,.15);padding:4px 8px;border-radius:7px;margin-top:8px;font-family:'Space Mono',monospace;}
+/* PROGRESS */
+.prog{height:7px;background:var(--lt);border-radius:4px;overflow:hidden;margin-top:4px;}
+.pf{height:100%;border-radius:4px;width:0;transition:width 1.6s cubic-bezier(.16,1,.3,1);}
+/* TABLE */
+.tblw{border-radius:14px;overflow:hidden;border:1px solid var(--bd);box-shadow:var(--sh);}
+.tblscr{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;min-width:500px;}
+th{padding:10px 14px;text-align:left;font-family:'Space Mono',monospace;font-size:9px;color:var(--faint);letter-spacing:1.5px;text-transform:uppercase;background:var(--off);border-bottom:1px solid var(--bd);white-space:nowrap;}
+td{padding:10px 14px;font-size:13px;border-bottom:1px solid var(--bd);}
+tr:last-child td{border-bottom:none;}tr:hover td{background:var(--off);}
+/* TIMELINE */
+.tl{position:relative;padding-left:26px;}
+.tl::before{content:'';position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(to bottom,var(--v),var(--e));border-radius:2px;}
+.tli{position:relative;margin-bottom:18px;}
+.tld{position:absolute;left:-22px;top:5px;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 3px #fff;}
+.tld-v{background:var(--v);}.tld-e{background:var(--e);}.tld-a{background:var(--a);}
+.tlt{font-size:14px;font-weight:700;}.tls{font-size:12px;color:var(--mid);margin-top:2px;line-height:1.5;}
+/* CHARTS */
+.ch{position:relative;height:200px;}
+@media(min-width:640px){.ch{height:250px;}}
+.chl{position:relative;height:230px;}
+@media(min-width:640px){.chl{height:270px;}}
+/* CONTACT */
+.cc{background:#fff;border:2px solid var(--bd);border-radius:18px;padding:24px 18px;text-align:center;transition:.3s;box-shadow:var(--sh);}
+.cc:hover{border-color:var(--v);transform:translateY(-3px);box-shadow:var(--shl);}
+.ccico{font-size:34px;margin-bottom:12px;display:block;}
+.cclbl{font-family:'Space Mono',monospace;font-size:10px;color:var(--faint);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;}
+.ccm{font-size:clamp(13px,2.5vw,16px);font-weight:700;color:var(--ink);}
+.ccs{font-size:13px;color:var(--mid);margin-top:4px;line-height:1.5;}
+/* REVEAL */
+.r{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);}
+.r.on{opacity:1;transform:translateY(0);}
+.r1{transition-delay:.08s;}.r2{transition-delay:.16s;}.r3{transition-delay:.24s;}.r4{transition-delay:.32s;}
+/* FOOTER */
+footer{background:var(--ink);color:#fff;padding:52px 18px 28px;}
+@media(min-width:640px){footer{padding:60px 40px 32px;}}
+.ftin{max-width:1080px;margin:0 auto;}
+.ftg{display:grid;grid-template-columns:1fr;gap:28px;margin-bottom:34px;}
+@media(min-width:600px){.ftg{grid-template-columns:1fr 1fr;}}
+@media(min-width:900px){.ftg{grid-template-columns:2fr 1fr 1fr;}}
+.ftbrand{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;margin-bottom:8px;}
+.ftbrand em{color:var(--vl);font-style:normal;}
+.ftdesc{font-size:13px;color:rgba(255,255,255,.45);line-height:1.7;max-width:300px;}
+.fth{font-family:'Space Mono',monospace;font-size:10px;color:rgba(255,255,255,.3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;}
+.ftl{display:flex;flex-direction:column;gap:6px;}
+.ftl a{font-size:13px;color:rgba(255,255,255,.45);transition:.2s;}
+.ftl a:hover{color:#fff;}
+.ftbot{border-top:1px solid rgba(255,255,255,.08);padding-top:16px;display:flex;flex-direction:column;gap:4px;}
+@media(min-width:640px){.ftbot{flex-direction:row;justify-content:space-between;}}
+.ftcopy{font-family:'Space Mono',monospace;font-size:10px;color:rgba(255,255,255,.25);}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nl">Alice<em>Labs</em></div>
+  <div class="nlinks">
+    <a href="#hero">Inicio</a><a href="#modelo">Modelo</a><a href="#servicios">Servicios</a>
+    <a href="#portafolio">Portafolio</a><a href="#numeros">Números</a><a href="#inversion">Inversión</a>
+  </div>
+  <a href="#contacto" class="ncta">Contactar →</a>
+  <button class="ham" id="ham" onclick="tM()" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob" id="mob">
+  <a href="#hero" onclick="cM()">Inicio</a>
+  <a href="#modelo" onclick="cM()">Modelo de negocio</a>
+  <a href="#servicios" onclick="cM()">Servicios</a>
+  <a href="#portafolio" onclick="cM()">Portafolio</a>
+  <a href="#numeros" onclick="cM()">Gráficos y Números</a>
+  <a href="#inversion" onclick="cM()">Invertir</a>
+  <a href="#contacto" onclick="cM()">📬 Contacto</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hbg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+  <div class="hinn">
+    <div class="hlay">
+      <div>
+        <div class="heyebrow r"><div class="hdot"></div><span>AliceLabs LLC · Wyoming · Filing #2025-001849256</span></div>
+        <h1 class="h1 r r1">Tu LLC construye<br><span class="grad">crédito en USA</span><br>mientras crece.</h1>
+        <p class="sub r r2" style="margin-top:14px;">Somos el socio tecnológico que financia tu crecimiento con Vendor Financing a 0% y reportamos cada pago a los 4 principales burós de crédito de EE.UU.</p>
+        <div class="hbtns r r3"><a href="#servicios" class="btn btn-v">Ver servicios →</a><a href="#inversion" class="btn btn-o">Invertir</a></div>
+        <div class="hstats r r4">
+          <div class="hs"><div class="hs-n" style="color:var(--v);">$0</div><div class="hs-l">Interés</div></div>
+          <div class="hs"><div class="hs-n" style="color:var(--e);" id="c4">0</div><div class="hs-l">Burós</div></div>
+          <div class="hs"><div class="hs-n" style="color:var(--a);">30d</div><div class="hs-l">Tradeline</div></div>
+          <div class="hs"><div class="hs-n" style="color:var(--v);">12+</div><div class="hs-l">Proyectos</div></div>
+        </div>
+        <div class="hgrid r">
+          <div class="vis"><div class="vlbl">Burós reportados</div><div class="brow"><span class="bch bv">D&amp;B</span><span class="bch be">Equifax</span><span class="bch ba">CreditSafe</span><span class="bch bs">Ansonia</span></div></div>
+          <div class="vis"><div class="vlbl">PAYDEX en 90 días</div><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--mid);margin-bottom:4px;"><span>0</span><span style="color:var(--v);font-weight:700;" id="pN">0</span><span>80+</span></div><div class="pdxbar"><div class="pdxfill" id="pF"></div></div></div>
+        </div>
+      </div>
+      <div class="hright">
+        <div class="vis" style="animation:fa 4s ease-in-out infinite;"><div class="vlbl">Burós de crédito</div><div class="brow"><span class="bch bv">D&amp;B PAYDEX</span><span class="bch be">Equifax Business</span><span class="bch ba">CreditSafe</span><span class="bch bs">Ansonia</span></div></div>
+        <div class="vis" style="animation:fa 5s ease-in-out infinite 1.5s;"><div class="vlbl">PAYDEX cliente promedio</div><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--mid);margin-bottom:4px;"><span>Mes 0</span><span style="color:var(--v);font-weight:700;" id="pNd">0</span><span>80+</span></div><div class="pdxbar"><div class="pdxfill" id="pFd"></div></div><div style="display:flex;gap:5px;margin-top:8px;flex-wrap:wrap;"><span class="tag te">90 días → PAYDEX</span><span class="tag tv">3–4 tradelines</span></div></div>
+        <div class="vis" style="animation:fa 6s ease-in-out infinite 3s;"><div class="vlbl">Infraestructura activa</div><div style="display:flex;flex-wrap:wrap;gap:4px;"><span class="tag tv">LLC Wyoming</span><span class="tag te">Mercury Bank</span><span class="tag ta">Stripe</span><span class="tag ts">DUNS</span><span class="tag tv">eBay</span><span class="tag te">CJ US</span><span class="tag ta">KDP</span><span class="tag tv">Hotmart</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>@keyframes fa{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}</style>
+
+<!-- TICKER -->
+<div class="twrap"><div class="ticker">
+  <span class="ti">D&amp;B PAYDEX</span><span class="ti">Equifax Business</span><span class="ti">CreditSafe</span><span class="ti">Ansonia</span><span class="ti">Vendor Financing 0%</span><span class="ti">Net 30 Terms</span><span class="ti">Wyoming LLC</span><span class="ti">Mercury Bank</span><span class="ti">Stripe</span><span class="ti">eBay Seller</span><span class="ti">Amazon KDP</span><span class="ti">Hotmart</span><span class="ti">Kill Switch</span><span class="ti">AliceLabs LLC</span>
+  <span class="ti">D&amp;B PAYDEX</span><span class="ti">Equifax Business</span><span class="ti">CreditSafe</span><span class="ti">Ansonia</span><span class="ti">Vendor Financing 0%</span><span class="ti">Net 30 Terms</span><span class="ti">Wyoming LLC</span><span class="ti">Mercury Bank</span><span class="ti">Stripe</span><span class="ti">eBay Seller</span><span class="ti">Amazon KDP</span><span class="ti">Hotmart</span><span class="ti">Kill Switch</span><span class="ti">AliceLabs LLC</span>
+</div></div>
+
+<!-- MODELO -->
+<section class="sec sec-off" id="modelo">
+<div class="inn">
+  <div class="lbl r">03 — El Modelo</div>
+  <div class="pill pv r">✅ Vendor Financing + Credit Reporting</div>
+  <h2 class="h2 r">Compras tecnología real.<br><span class="grad">Nosotros construimos tu crédito.</span></h2>
+  <div class="dvd dv r"></div>
+  <div class="g3">
+    <div class="card r r1"><div class="ficon fi-v">🛒</div><strong style="font-family:'Syne',sans-serif;font-size:15px;">Paso 1 — Elige</strong><p style="font-size:13px;color:var(--mid);margin-top:6px;line-height:1.7;">Website, Bot IA, App o SEO. Pagas solo el Setup Fee hoy. Las cuotas a 30 días, sin intereses, sin recargos.</p><div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--v);margin-top:8px;">Setup: $49 – $299</div></div>
+    <div class="card r r2"><div class="ficon fi-e">⚡</div><strong style="font-family:'Syne',sans-serif;font-size:15px;">Paso 2 — Usa y paga</strong><p style="font-size:13px;color:var(--mid);margin-top:6px;line-height:1.7;">Usas el servicio desde el día 1. Stripe cobra automáticamente a los 30 días. Sin recargos, sin intereses.</p><div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--e);margin-top:8px;">Cuotas: $49 – $299/mes</div></div>
+    <div class="card r r3"><div class="ficon fi-a">📊</div><strong style="font-family:'Syne',sans-serif;font-size:15px;">Paso 3 — Crédito activo</strong><p style="font-size:13px;color:var(--mid);margin-top:6px;line-height:1.7;">Reportamos a D&amp;B, Equifax, CreditSafe y Ansonia. En 90 días tienes PAYDEX activo y tradelines verificables.</p><div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--a);margin-top:8px;">4 burós — reporte directo</div></div>
+  </div>
+  <div style="margin-top:18px;background:var(--cll);border:2px solid rgba(225,29,72,.15);border-radius:14px;padding:18px 18px;" class="r">
+    <div style="display:flex;align-items:flex-start;gap:10px;"><span style="font-size:22px;flex-shrink:0;">🔒</span><div><strong style="color:var(--c);font-size:14px;">Kill Switch en todos los servicios</strong><p style="font-size:13px;color:var(--mid);line-height:1.6;margin-top:4px;"><b>Web</b> → dominio nuestro · <b>Bot IA</b> → controlamos API Key · <b>App</b> → licencia mensual · <b>SEO</b> → acceso bajo nuestra cuenta. Si no paga, servicio pausado en segundos.</p></div></div>
+  </div>
+</div>
+</section>
+
+<!-- SERVICIOS CAROUSEL -->
+<section class="sec" id="servicios">
+<div class="inn">
+  <div class="lbl r">04 — Catálogo</div>
+  <div class="pill pv r">💼 8 Servicios con Vendor Financing</div>
+  <h2 class="h2 r">Precios que <span class="grad">cierran solos.</span></h2>
+  <p class="sub r">Todos incluyen reporte a D&amp;B · Equifax · CreditSafe · Ansonia. Setup hoy, cuotas a 30 días.</p>
+</div>
+<div class="swout">
+  <div class="sw" id="sw">
+    <div class="swslide"><div class="card" style="height:100%;min-height:360px;display:flex;flex-direction:column;">
+      <div class="ficon fi-v">🌐</div><strong style="font-family:'Syne',sans-serif;font-size:15px;">Corporate Identity</strong>
+      <p style="font-size:12px;color:var(--mid);margin-top:6px;flex:1;line-height:1.5;">Web corporativa premium · logo · email profesional · políticas legales. Listo en 3–5 días.</p>
+      <div class="pbox"><div class="psetup">SETUP HOY</div><div class="pnum">$99</div><div style="margin-top:6px;"><div class="pmo">$69<span style="font-size:13px;">/mes</span></div><div class="pper">× 6 meses · tradeline $414</div></div></div>
+      <div class="kill">🔒 Dominio a nombre AliceLabs</div>
+      <div style="font-size:10px;color:var(--e);font-weight:700;margin-top:6px;font-family:'Space Mono',monospace;">D&amp;B + Equifax · $414</div>
+    </div></div>
+    <div class="swslide"><div class="card card-v" style="height:100%;min-height:360px;display:flex;flex-direction:column;">
+      <div style="display:flex;justify-content:space-between;"><div class="ficon fi-v">🤖</div><span class="tag tv">⭐ Best Seller</span></div>
+      <strong style="font-family:'Syne',sans-serif;font-size:15px;">AI Employee</strong>
+      <p style="font-size:12px;color:var(--mid);margin-top:6px;flex:1;line-height:1.5;">Agente autónomo IA web/WhatsApp. Califica leads, agenda en Calendly, responde FAQs 24/7.</p>
+      <div class="pbox"><div class="psetup">SETUP HOY</div><div class="pnum">$149</div><div style="margin-top:6px;"><div class="pmo">$99<span style="font-size:13px;">/mes</span></div><div class="pper">Revolvente · crédito continuo</div></div></div>
+      <div class="kill">🔒 API Key OpenAI bajo control</div>
+      <div style="font-size:10px;color:var(--v);font-weight:700;margin-top:6px;font-family:'Space Mono',monospace;">D&amp;B + CreditSafe + Equifax</div>
+    </div></div>
+    <div class="swslide"><div class="card card-e" style="height:100%;min-height:360px;display:flex;flex-direction:column;">
+      <div class="ficon fi-e">📍</div><strong style="font-family:'Syne',sans-serif;font-size:15px;">Local Dominance</strong>
+      <p style="font-size:12px;color:var(--mid);margin-top:6px;flex:1;line-height:1.5;">Google Business Profile optimizado, SEO local, blog con IA, redes automáticas. 2h trabajo/mes.</p>
+      <div class="pbox"><div class="psetup">SIN SETUP FEE</div><div class="pnum" style="color:var(--e);">$0</div><div style="margin-top:6px;"><div class="pmo" style="color:var(--e);">$199<span style="font-size:13px;">/mes</span></div><div class="pper">Net 30 puro · continuo</div></div></div>
+      <div class="kill">🔒 Dashboard bajo cuenta AliceLabs</div>
+      <div style="font-size:10px;color:var(--e);font-weight:700;margin-top:6px;font-family:'Space Mono',monospace;">D&amp;B + Ansonia · mensual</div>
+    </div></div>
+    <div class="swslide"><div class="card card-a" style="height:100%;min-height:360px;display:flex;flex-direction:column;">
+      <div class="ficon fi-a">📱</div><strong style="font-family:'Syne',sans-serif;font-size:15px;">App / Software MVP</strong>
+      <p style="font-size:12px;color:var(--mid);margin-top:6px;flex:1;line-height:1.5;">Web App o App móvil No-Code (Bubble, FlutterFlow). CRM, booking, marketplace. 2–3 semanas.</p>
+      <div class="pbox"><div class="psetup">SETUP HOY</div><div class="pnum" style="color:var(--a);">$299</div><div style="margin-top:6px;"><div class="pmo" style="color:var(--a);">$199<span style="font-size:13px;">/mes</span></div><div class="pper">× 12 meses · tradeline $2,388</div></div></div>
+      <div class="kill">🔒 Licencia validada en código</div>
+      <div style="font-size:10px;color:var(--a);font-weight:700;margin-top:6px;font-family:'Space Mono',monospace;">D&amp;B + Equifax · $2,388</div>
+    </div></div>
+    <div class="swslide"><div class="card" style="height:100%;min-height:360px;display:flex;flex-direction:column;border-color:var(--sll);">
+      <div class="ficon fi-s">⚙️</div><strong style="font-family:'Syne',sans-serif;font-size:15px;">Automation Suite</strong>
+      <p style="font-size:12px;color:var(--mid);margin-top:6px;flex:1;line-height:1.5;">Flujos Make.com + OpenAI. Sincroniza CRM, email, inventario, reportes. Ahorra 20+ horas/mes.</p>
+      <div class="pbox"><div class="psetup">SETUP HOY</div><div class="pnum" style="color:var(--s);">$99</div><div style="margin-top:6px;"><div class="pmo" style="color:var(--s);">$79<span style="font-size:13px;">/mes</span></div><div class="pper">× 6 meses · tradeline $474</div></div></div>
+      <div class="kill">🔒 Credenciales Make bajo control</div>
+      <div style="font-size:10px;color:var(--s);font-weight:700;margin-top:6px;font-family:'Space Mono',monospace;">D&amp;B · Installment $474</div>
+    </div></div>
+    <div class="swslide"><div class="card card-e" style="height:100%;min-height:360px;display:flex;flex-direction:column;">
+      <div class="ficon fi-e">🛒</div><strong style="font-family:'Syne',sans-serif;font-size:15px;">eCommerce Starter</strong>
+      <p style="font-size:12px;color:var(--mid);margin-top:6px;flex:1;line-height:1.5;">Shopify configurado, productos CJ Dropshipping US, pagos y envíos listos para USA.</p>
+      <div class="pbox"><div class="psetup">SETUP HOY</div><div class="pnum" style="color:var(--e);">$149</div><div style="margin-top:6px;"><div class="pmo" style="color:var(--e);">$89<span style="font-size:13px;">/mes</span></div><div class="pper">Mantenimiento continuo</div></div></div>
+      <div class="kill">🔒 Admin bajo cuenta AliceLabs</div>
+      <div style="font-size:10px;color:var(--e);font-weight:700;margin-top:6px;font-family:'Space Mono',monospace;">CreditSafe + Ansonia</div>
+    </div></div>
+    <div class="swslide"><div class="card card-e" style="height:100%;min-height:360px;display:flex;flex-direction:column;">
+      <div class="ficon fi-e">📧</div><strong style="font-family:'Syne',sans-serif;font-size:15px;">Email Marketing Pro</strong>
+      <p style="font-size:12px;color:var(--mid);margin-top:6px;flex:1;line-height:1.5;">Klaviyo con secuencias bienvenida + carrito abandonado + newsletters IA mensuales.</p>
+      <div class="pbox"><div class="psetup">SETUP HOY</div><div class="pnum" style="color:var(--e);">$79</div><div style="margin-top:6px;"><div class="pmo" style="color:var(--e);">$59<span style="font-size:13px;">/mes</span></div><div class="pper">× 12 meses · tradeline $708</div></div></div>
+      <div class="kill">🔒 Klaviyo bajo cuenta AliceLabs</div>
+      <div style="font-size:10px;color:var(--e);font-weight:700;margin-top:6px;font-family:'Space Mono',monospace;">Equifax + Ansonia · $708</div>
+    </div></div>
+    <div class="swslide"><div class="card card-a" style="height:100%;min-height:360px;display:flex;flex-direction:column;">
+      <div class="ficon fi-a">🎯</div><strong style="font-family:'Syne',sans-serif;font-size:15px;">Credit Builder Pack</strong>
+      <p style="font-size:12px;color:var(--mid);margin-top:6px;flex:1;line-height:1.5;">Guía LLC completa, aplicación a 5 vendors Net 30, seguimiento PAYDEX, estrategia Tier 2.</p>
+      <div class="pbox"><div class="psetup">SETUP HOY</div><div class="pnum" style="color:var(--a);">$199</div><div style="margin-top:6px;"><div class="pmo" style="color:var(--a);">$99<span style="font-size:13px;">/mes</span></div><div class="pper">× 6 meses · consultoría</div></div></div>
+      <div class="kill">🔒 Contrato de consultoría</div>
+      <div style="font-size:10px;color:var(--a);font-weight:700;margin-top:6px;font-family:'Space Mono',monospace;">D&amp;B + Equifax + CreditSafe + Ansonia</div>
+    </div></div>
+  </div>
+</div>
+<div class="swnav"><button class="swbtn" onclick="swP()">←</button><div class="swdots" id="sdd"></div><button class="swbtn" onclick="swN()">→</button></div>
+</section>
+
+<!-- NÚMEROS / GRÁFICOS -->
+<section class="sec sec-off" id="numeros">
+<div class="inn">
+  <div class="lbl r">06 — Análisis</div>
+  <div class="pill pv r">📊 Métricas y Proyecciones</div>
+  <h2 class="h2 r">Los números <span class="grad">hablan solos.</span></h2>
+  <div class="dvd dv r"></div>
+  <div class="g4" style="margin-bottom:28px;">
+    <div class="card r r1" style="text-align:center;padding:18px 12px;"><div class="hs-n" style="color:var(--v);font-size:clamp(22px,4vw,36px);" data-cnt="50" data-pre="$" data-suf="K+">$0</div><div class="hs-l">Valoración actual</div></div>
+    <div class="card r r2" style="text-align:center;padding:18px 12px;"><div class="hs-n" style="color:var(--e);font-size:clamp(22px,4vw,36px);" data-cnt="96" data-pre="" data-suf="%">0%</div><div class="hs-l">Margen neto</div></div>
+    <div class="card r r3" style="text-align:center;padding:18px 12px;"><div class="hs-n" style="color:var(--a);font-size:clamp(22px,4vw,36px);" data-cnt="23" data-pre="$" data-suf="/m">$0</div><div class="hs-l">Costo operativo</div></div>
+    <div class="card r r4" style="text-align:center;padding:18px 12px;"><div class="hs-n" style="color:var(--v);font-size:clamp(22px,4vw,36px);" data-cnt="1" data-pre="$" data-suf="M+">$0</div><div class="hs-l">Proyección 18m</div></div>
+  </div>
+  <div class="g2" style="gap:18px;margin-bottom:22px;">
+    <div class="card r r1"><strong style="font-family:'Syne',sans-serif;font-size:14px;">Revenue Proyectado (18 meses)</strong><p style="font-size:12px;color:var(--mid);margin:4px 0 12px;">Con inversión en publicidad</p><div class="chl"><canvas id="revC"></canvas></div></div>
+    <div class="card r r2"><strong style="font-family:'Syne',sans-serif;font-size:14px;">Distribución de Ingresos</strong><p style="font-size:12px;color:var(--mid);margin:4px 0 12px;">Proyección mes 12 por fuente</p><div class="ch" style="display:flex;align-items:center;justify-content:center;"><canvas id="donC"></canvas></div></div>
+  </div>
+  <div class="g2" style="gap:18px;margin-bottom:22px;">
+    <div class="card r r1"><strong style="font-family:'Syne',sans-serif;font-size:14px;">Evolución PAYDEX Clientes</strong><p style="font-size:12px;color:var(--mid);margin:4px 0 12px;">Score D&amp;B a lo largo del tiempo</p><div class="ch"><canvas id="pdxC"></canvas></div></div>
+    <div class="card r r2">
+      <strong style="font-family:'Syne',sans-serif;font-size:14px;">Uso del Capital — $25K</strong>
+      <p style="font-size:12px;color:var(--mid);margin:4px 0 14px;">Distribución de la ronda semilla</p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;font-weight:600;"><span>📢 Publicidad Meta + Google</span><span style="color:var(--e);">50%</span></div><div class="prog"><div class="pf" data-w="50" style="background:var(--e);"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;font-weight:600;"><span>🛠️ Plataforma SaaS</span><span style="color:var(--v);">25%</span></div><div class="prog"><div class="pf" data-w="25" style="background:var(--v);"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;font-weight:600;"><span>📦 Inventario Net30/eBay</span><span style="color:var(--a);">15%</span></div><div class="prog"><div class="pf" data-w="15" style="background:var(--a);"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;font-weight:600;"><span>⚖️ Legal y operaciones</span><span style="color:var(--mid);">10%</span></div><div class="prog"><div class="pf" data-w="10" style="background:var(--mid);"></div></div></div>
+        <div style="margin-top:8px;padding:12px;background:var(--ell);border-radius:10px;">
+          <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--e);margin-bottom:6px;letter-spacing:1px;">CON $5K EN ADS</div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;">
+            <div><div style="font-family:'Space Mono',monospace;font-size:16px;font-weight:700;color:var(--e);">$15</div><div style="font-size:10px;color:var(--mid);">Costo/lead</div></div>
+            <div><div style="font-family:'Space Mono',monospace;font-size:16px;font-weight:700;color:var(--e);">$45</div><div style="font-size:10px;color:var(--mid);">CAC</div></div>
+            <div><div style="font-family:'Space Mono',monospace;font-size:16px;font-weight:700;color:var(--e);">110+</div><div style="font-size:10px;color:var(--mid);">Clientes</div></div>
+            <div><div style="font-family:'Space Mono',monospace;font-size:16px;font-weight:700;color:var(--e);">$11K</div><div style="font-size:10px;color:var(--mid);">Setup fees</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tblw r"><div class="tblscr"><table>
+    <thead><tr><th>Mes</th><th>Clientes</th><th>Revenue</th><th>Ganancia</th><th>PAYDEX</th><th>Valoración</th></tr></thead>
+    <tbody>
+      <tr><td><b>1</b></td><td>5</td><td style="color:var(--e);font-family:'Space Mono',monospace;font-weight:700;">$900</td><td style="color:var(--e);font-family:'Space Mono',monospace;">$875</td><td><span class="tag ta">0→55</span></td><td style="font-family:'Space Mono',monospace;color:var(--mid);">$50K</td></tr>
+      <tr><td><b>3</b></td><td>20</td><td style="color:var(--e);font-family:'Space Mono',monospace;font-weight:700;">$3,500</td><td style="color:var(--e);font-family:'Space Mono',monospace;">$3,400</td><td><span class="tag ta">65</span></td><td style="font-family:'Space Mono',monospace;color:var(--mid);">$75K</td></tr>
+      <tr><td><b>6</b></td><td>50</td><td style="color:var(--v);font-family:'Space Mono',monospace;font-weight:700;">$9,000</td><td style="color:var(--v);font-family:'Space Mono',monospace;font-weight:700;">$8,700</td><td><span class="tag tv">72</span></td><td style="font-family:'Space Mono',monospace;color:var(--v);font-weight:700;">$150K</td></tr>
+      <tr><td><b>12</b></td><td>120</td><td style="color:var(--v);font-family:'Space Mono',monospace;font-weight:700;">$22,000</td><td style="color:var(--v);font-family:'Space Mono',monospace;font-weight:700;">$21,000</td><td><span class="tag te">82+</span></td><td style="font-family:'Space Mono',monospace;color:var(--e);font-weight:700;">$350K</td></tr>
+      <tr><td><b>18</b></td><td>250</td><td style="color:var(--e);font-family:'Space Mono',monospace;font-weight:700;font-size:14px;">$45,000</td><td style="color:var(--e);font-family:'Space Mono',monospace;font-weight:700;font-size:14px;">$43,500</td><td><span class="tag te">85+</span></td><td style="font-family:'Space Mono',monospace;color:var(--e);font-weight:700;font-size:14px;">$1M+</td></tr>
+    </tbody>
+  </table></div></div>
+</div>
+</section>
+
+<!-- PORTAFOLIO -->
+<section class="sec" id="portafolio">
+<div class="inn">
+  <div class="lbl r">07 — Portafolio</div>
+  <div class="pill pa r">🗂️ Infraestructura ya construida</div>
+  <h2 class="h2 r">12+ proyectos activos.<br><span style="color:var(--a);">Solo falta publicidad.</span></h2>
+  <div class="dvd da r"></div>
+  <div style="padding:14px 18px;background:var(--ell);border-left:4px solid var(--e);border-radius:0 12px 12px 0;font-size:13px;color:var(--e);max-width:600px;font-weight:500;line-height:1.6;margin-bottom:24px;" class="r">La infraestructura técnica, legal y financiera ya está montada. Los servicios están listos. Solo necesitamos capital para publicidad.</div>
+  <div class="lbl r" style="margin-top:0;">🛒 Tiendas eCommerce</div>
+  <div class="g4 r" style="margin-bottom:24px;">
+    <a href="https://alicelabs.site" target="_blank"><div class="card card-v" style="padding:12px;cursor:pointer;"><div style="font-size:13px;font-weight:700;color:var(--v);font-family:'Syne',sans-serif;">alicelabs.site</div><div style="font-size:11px;color:var(--mid);margin-top:2px;">HQ brand</div><span class="tag tv" style="margin-top:5px;display:inline-block;">Live</span></div></a>
+    <a href="https://equastore.com" target="_blank"><div class="card card-e" style="padding:12px;cursor:pointer;"><div style="font-size:13px;font-weight:700;color:var(--e);font-family:'Syne',sans-serif;">equastore.com</div><div style="font-size:11px;color:var(--mid);margin-top:2px;">eCommerce + CJ</div><span class="tag te" style="margin-top:5px;display:inline-block;">Live</span></div></a>
+    <a href="https://dropes.shop" target="_blank"><div class="card card-e" style="padding:12px;cursor:pointer;"><div style="font-size:13px;font-weight:700;color:var(--e);font-family:'Syne',sans-serif;">dropes.shop</div><div style="font-size:11px;color:var(--mid);margin-top:2px;">Dropshipping</div><span class="tag te" style="margin-top:5px;display:inline-block;">Live</span></div></a>
+    <a href="https://angrycactus.site" target="_blank"><div class="card card-a" style="padding:12px;cursor:pointer;"><div style="font-size:13px;font-weight:700;color:var(--a);font-family:'Syne',sans-serif;">angrycactus.site</div><div style="font-size:11px;color:var(--mid);margin-top:2px;">Lifestyle</div><span class="tag ta" style="margin-top:5px;display:inline-block;">Live</span></div></a>
+    <a href="https://sellchat.pro" target="_blank"><div class="card card-v" style="padding:12px;cursor:pointer;"><div style="font-size:13px;font-weight:700;color:var(--v);font-family:'Syne',sans-serif;">sellchat.pro</div><div style="font-size:11px;color:var(--mid);margin-top:2px;">SaaS IA</div><span class="tag tv" style="margin-top:5px;display:inline-block;">Live</span></div></a>
+    <a href="https://marketnow.site" target="_blank"><div class="card card-v" style="padding:12px;cursor:pointer;"><div style="font-size:13px;font-weight:700;color:var(--v);font-family:'Syne',sans-serif;">marketnow.site</div><div style="font-size:11px;color:var(--mid);margin-top:2px;">Marketing B2B</div><span class="tag tv" style="margin-top:5px;display:inline-block;">Live</span></div></a>
+    <a href="https://floranova.life" target="_blank"><div class="card card-e" style="padding:12px;cursor:pointer;"><div style="font-size:13px;font-weight:700;color:var(--e);font-family:'Syne',sans-serif;">floranova.life</div><div style="font-size:11px;color:var(--mid);margin-top:2px;">Botanicals</div><span class="tag te" style="margin-top:5px;display:inline-block;">Live</span></div></a>
+    <a href="https://gotukola.store" target="_blank"><div class="card card-e" style="padding:12px;cursor:pointer;"><div style="font-size:13px;font-weight:700;color:var(--e);font-family:'Syne',sans-serif;">gotukola.store</div><div style="font-size:11px;color:var(--mid);margin-top:2px;">Health</div><span class="tag te" style="margin-top:5px;display:inline-block;">Live</span></div></a>
+  </div>
+  <div class="lbl r">📱 Apps y Software</div>
+  <div class="g4 r" style="margin-bottom:24px;">
+    <div class="card" style="padding:12px;"><div style="font-size:13px;font-weight:700;color:var(--v);">ScanTaxes</div><div style="font-size:11px;color:var(--mid);margin-top:2px;">Fiscal LLC</div><span class="tag tv">Dev</span></div>
+    <div class="card" style="padding:12px;"><div style="font-size:13px;font-weight:700;color:var(--v);">Lexia</div><div style="font-size:11px;color:var(--mid);margin-top:2px;">Legal IA</div><span class="tag tv">Dev</span></div>
+    <div class="card" style="padding:12px;"><div style="font-size:13px;font-weight:700;color:var(--a);">Nextbook</div><div style="font-size:11px;color:var(--mid);margin-top:2px;">Reservas</div><span class="tag ta">Beta</span></div>
+    <div class="card" style="padding:12px;"><div style="font-size:13px;font-weight:700;color:var(--e);">NextCore</div><div style="font-size:11px;color:var(--mid);margin-top:2px;">Framework</div><span class="tag te">Activo</span></div>
+    <div class="card" style="padding:12px;"><div style="font-size:13px;font-weight:700;color:var(--a);">AIPublisher</div><div style="font-size:11px;color:var(--mid);margin-top:2px;">Contenido IA</div><span class="tag ta">Beta</span></div>
+    <div class="card" style="padding:12px;"><div style="font-size:13px;font-weight:700;color:var(--e);">Nexus CRM</div><div style="font-size:11px;color:var(--mid);margin-top:2px;">CRM Net 30</div><span class="tag te">Activo</span></div>
+    <div class="card" style="padding:12px;"><div style="font-size:13px;font-weight:700;color:var(--e);">NextFunnel</div><div style="font-size:11px;color:var(--mid);margin-top:2px;">Embudos</div><span class="tag te">Activo</span></div>
+    <div class="card" style="padding:12px;"><div style="font-size:13px;font-weight:700;color:var(--a);">Floranova App</div><div style="font-size:11px;color:var(--mid);margin-top:2px;">Pedidos</div><span class="tag ta">MVP</span></div>
+  </div>
+  <div class="lbl r">📚 Contenido Digital</div>
+  <div class="g3 r">
+    <div class="card card-a" style="padding:16px;text-align:center;"><div style="font-size:28px;margin-bottom:6px;">📦</div><strong style="color:var(--a);font-family:'Syne',sans-serif;">Amazon KDP</strong><p style="font-size:12px;color:var(--mid);margin-top:4px;line-height:1.5;">Libros LLC, crédito, dropshipping. Regalías mensuales pasivas.</p><span class="tag ta" style="margin-top:6px;display:inline-block;">Regalías</span></div>
+    <div class="card card-a" style="padding:16px;text-align:center;"><div style="font-size:28px;margin-bottom:6px;">🎯</div><strong style="color:var(--a);font-family:'Syne',sans-serif;">Gumroad</strong><p style="font-size:12px;color:var(--mid);margin-top:4px;line-height:1.5;">Templates Net 30, guías LLC, kits de crédito. Ventas directas.</p><span class="tag ta" style="margin-top:6px;display:inline-block;">Digital</span></div>
+    <div class="card card-a" style="padding:16px;text-align:center;"><div style="font-size:28px;margin-bottom:6px;">🎓</div><strong style="color:var(--a);font-family:'Syne',sans-serif;">Hotmart</strong><p style="font-size:12px;color:var(--mid);margin-top:4px;line-height:1.5;">Cursos LLC + crédito desde Latam. Mercado hispano 600M personas.</p><span class="tag ta" style="margin-top:6px;display:inline-block;">Cursos</span></div>
+  </div>
+</div>
+</section>
+
+<!-- INVERSIÓN -->
+<section class="sec sec-dk" id="inversion">
+<div class="inn">
+  <div class="lbl lbl-d r">08 — Oportunidad</div>
+  <div class="pill pd r">🤝 Ronda Semilla 2026</div>
+  <h2 class="h2 r" style="color:#fff;">Buscamos <span style="background:linear-gradient(135deg,#c4b5fd,#6ee7b7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">$10K–$25K</span><br>solo para publicidad.</h2>
+  <p class="sub sub-d r">La infraestructura ya está construida. Solo necesitamos escalar la adquisición de clientes.</p>
+  <div class="g3" style="gap:18px;">
+    <div class="card card-dk r r1">
+      <div style="font-family:'Space Mono',monospace;font-size:10px;color:rgba(255,255,255,.35);letter-spacing:1px;margin-bottom:12px;">TÉRMINOS</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div><div style="font-size:11px;color:rgba(255,255,255,.4);">Tamaño de la ronda</div><div style="font-size:18px;font-weight:700;color:#6ee7b7;font-family:'Syne',sans-serif;">$10,000 – $25,000</div></div>
+        <div><div style="font-size:11px;color:rgba(255,255,255,.4);">Ticket mínimo</div><div style="font-size:18px;font-weight:700;font-family:'Syne',sans-serif;">$1,000 USD</div></div>
+        <div><div style="font-size:11px;color:rgba(255,255,255,.4);">Estructura</div><div style="font-size:18px;font-weight:700;font-family:'Syne',sans-serif;">SAFE Note o Equity</div></div>
+        <div><div style="font-size:11px;color:rgba(255,255,255,.4);">Valoración pre-money</div><div style="font-size:18px;font-weight:700;color:#fde68a;font-family:'Syne',sans-serif;">$75,000 USD</div></div>
+        <div><div style="font-size:11px;color:rgba(255,255,255,.4);">Retorno objetivo</div><div style="font-size:18px;font-weight:700;color:#6ee7b7;font-family:'Syne',sans-serif;">5x – 10x en 18m</div></div>
+      </div>
+    </div>
+    <div class="card card-dk r r2">
+      <div style="font-family:'Space Mono',monospace;font-size:10px;color:rgba(255,255,255,.35);letter-spacing:1px;margin-bottom:12px;">POR QUÉ AHORA</div>
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:rgba(255,255,255,.6);">
+        <div style="display:flex;gap:8px;"><span style="color:#6ee7b7;flex-shrink:0;">✓</span>LLC activa + infraestructura legal 100%</div>
+        <div style="display:flex;gap:8px;"><span style="color:#6ee7b7;flex-shrink:0;">✓</span>3 líneas Net 30 activas</div>
+        <div style="display:flex;gap:8px;"><span style="color:#6ee7b7;flex-shrink:0;">✓</span>8 tiendas y dominios en producción</div>
+        <div style="display:flex;gap:8px;"><span style="color:#6ee7b7;flex-shrink:0;">✓</span>8 apps y software en desarrollo</div>
+        <div style="display:flex;gap:8px;"><span style="color:#6ee7b7;flex-shrink:0;">✓</span>Kill Switch en todos los productos</div>
+        <div style="display:flex;gap:8px;"><span style="color:#6ee7b7;flex-shrink:0;">✓</span>Mercury Bank + Stripe activos</div>
+        <div style="display:flex;gap:8px;"><span style="color:#6ee7b7;flex-shrink:0;">✓</span>KDP + Gumroad + Hotmart activos</div>
+        <div style="display:flex;gap:8px;"><span style="color:#6ee7b7;flex-shrink:0;">✓</span>$0 deuda, cap table limpio</div>
+        <div style="font-size:14px;color:#fff;font-weight:700;margin-top:4px;font-family:'Syne',sans-serif;">Solo falta publicidad.</div>
+      </div>
+    </div>
+    <div class="card card-dk r r3">
+      <div style="font-family:'Space Mono',monospace;font-size:10px;color:rgba(255,255,255,.35);letter-spacing:1px;margin-bottom:12px;">CANALES DE ADQUISICIÓN</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;color:rgba(255,255,255,.7);"><span>📱 Meta Ads</span><span style="color:#6ee7b7;">85%</span></div><div style="height:6px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden;"><div class="pf" data-w="85" style="background:#6ee7b7;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;color:rgba(255,255,255,.7);"><span>🔍 Google Ads</span><span style="color:#fde68a;">75%</span></div><div style="height:6px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden;"><div class="pf" data-w="75" style="background:#fde68a;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;color:rgba(255,255,255,.7);"><span>🎥 YouTube / TikTok</span><span style="color:#c4b5fd;">60%</span></div><div style="height:6px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden;"><div class="pf" data-w="60" style="background:#c4b5fd;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;color:rgba(255,255,255,.7);"><span>💬 Reddit + Facebook Groups</span><span style="color:#6ee7b7;">70%</span></div><div style="height:6px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden;"><div class="pf" data-w="70" style="background:#6ee7b7;"></div></div></div>
+        <div style="margin-top:8px;padding:10px;background:rgba(255,255,255,.05);border-radius:8px;font-size:12px;color:rgba(255,255,255,.55);line-height:1.6;"><strong style="color:#fff;">Target:</strong> 2M+ LLC abiertas por extranjeros/año. Propietarios latinos sin historial crediticio.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CONTACTO -->
+<section class="sec sec-off" id="contacto">
+<div class="inn">
+  <div class="lbl r">09 — Contacto</div>
+  <div class="pill pe r">📬 Hablemos</div>
+  <h2 class="h2 r">¿Listo para invertir<br><span style="color:var(--e);">o saber más?</span></h2>
+  <div class="dvd de r"></div>
+  <p class="sub r">Respondemos en menos de 24 horas. Elige el canal que prefieras.</p>
+  <div class="g3" style="margin-bottom:28px;">
+    <div class="cc r r1">
+      <span class="ccico">📧</span>
+      <div class="cclbl">Email</div>
+      <a href="mailto:contact@alicelabs.site" class="ccm" style="color:var(--v);word-break:break-all;">contact@alicelabs.site</a>
+      <div class="ccs">Inversión · Alianzas · Servicios</div>
+      <a href="mailto:contact@alicelabs.site" class="btn btn-v btn-full" style="margin-top:18px;font-size:13px;">✉ Enviar Email</a>
+    </div>
+    <div class="cc r r2">
+      <span class="ccico">📞</span>
+      <div class="cclbl">Teléfonos</div>
+      <div style="margin-bottom:12px;">
+        <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--faint);margin-bottom:3px;">🇺🇸 USA — Wyoming</div>
+        <a href="tel:+13073813329" style="font-family:'Space Mono',monospace;font-size:clamp(14px,2.8vw,17px);font-weight:700;color:var(--ink);display:block;">+1 (307) 381-3329</a>
+      </div>
+      <div>
+        <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--faint);margin-bottom:3px;">🇪🇨 Ecuador — Quito</div>
+        <a href="tel:+593958917053" style="font-family:'Space Mono',monospace;font-size:clamp(14px,2.8vw,17px);font-weight:700;color:var(--ink);display:block;">+593 958 917 053</a>
+      </div>
+      <a href="https://wa.me/593958917053?text=Hola%20Edison%2C%20me%20interesa%20saber%20m%C3%A1s%20sobre%20AliceLabs" target="_blank" class="btn btn-wa btn-full" style="margin-top:18px;font-size:13px;">💬 WhatsApp</a>
+    </div>
+    <div class="cc r r3">
+      <span class="ccico">📍</span>
+      <div class="cclbl">Dirección Legal USA</div>
+      <div class="ccm">AliceLabs LLC</div>
+      <div class="ccs" style="margin-top:6px;">30 N Gould St Ste N<br>Sheridan, WY 82801<br>United States</div>
+      <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--faint);margin-top:8px;">Wyoming · #2025-001849256</div>
+      <a href="tel:+13073813329" class="btn btn-o btn-full" style="margin-top:18px;font-size:13px;">📞 Llamar USA</a>
+    </div>
+  </div>
+  <div style="padding:28px 20px;background:linear-gradient(135deg,var(--vll),var(--ell));border:2px solid rgba(124,58,237,.2);border-radius:18px;text-align:center;" class="r">
+    <div style="font-family:'Syne',sans-serif;font-size:clamp(18px,4vw,30px);font-weight:800;letter-spacing:-1px;margin-bottom:8px;">Invierte en el crédito<br>empresarial latino.</div>
+    <div style="font-size:13px;color:var(--mid);margin-bottom:20px;">Tickets desde $1,000 · Retorno 5x–10x en 18 meses · Cap table limpio</div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <a href="mailto:contact@alicelabs.site" class="btn btn-v" style="font-size:14px;">✉ Escribir ahora</a>
+      <a href="https://wa.me/593958917053?text=Hola%20Edison%2C%20me%20interesa%20invertir%20en%20AliceLabs" target="_blank" class="btn btn-wa" style="font-size:14px;">💬 WhatsApp</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="ftin">
+  <div class="ftg">
+    <div><div class="ftbrand">Alice<em>Labs</em></div><div class="ftdesc">Socio tecnológico con Vendor Financing a 0% que construye el crédito empresarial de tu LLC en USA. Reportamos a D&B, Equifax, CreditSafe y Ansonia.</div><div style="margin-top:12px;font-family:'Space Mono',monospace;font-size:10px;color:rgba(255,255,255,.2);">Wyoming LLC · Filing #2025-001849256</div></div>
+    <div><div class="fth">Servicios</div><div class="ftl"><a href="#servicios">Corporate Identity</a><a href="#servicios">AI Employee</a><a href="#servicios">Local Dominance</a><a href="#servicios">App / Software MVP</a><a href="#servicios">Automation Suite</a><a href="#servicios">eCommerce Starter</a><a href="#servicios">Email Marketing Pro</a><a href="#servicios">Credit Builder Pack</a></div></div>
+    <div><div class="fth">Proyectos</div><div class="ftl"><a href="https://alicelabs.site" target="_blank">alicelabs.site</a><a href="https://equastore.com" target="_blank">equastore.com</a><a href="https://dropes.shop" target="_blank">dropes.shop</a><a href="https://angrycactus.site" target="_blank">angrycactus.site</a><a href="https://sellchat.pro" target="_blank">sellchat.pro</a><a href="https://floranova.life" target="_blank">floranova.life</a><a href="https://gotukola.store" target="_blank">gotukola.store</a><a href="https://marketnow.site" target="_blank">marketnow.site</a></div></div>
+  </div>
+  <div class="ftbot">
+    <div class="ftcopy">© 2026 AliceLabs LLC · 30 N Gould St Ste N, Sheridan WY 82801</div>
+    <div class="ftcopy">contact@alicelabs.site · +1 (307) 381-3329 · +593 958 917 053</div>
+  </div>
+</div>
+</footer>
+
+<script>
+// ── NAV ────────────────────────────────────────
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',scrollY>40);
+  document.querySelectorAll('section[id]').forEach(s=>{
+    if(scrollY>=s.offsetTop-70&&scrollY<s.offsetTop+s.offsetHeight-70){
+      document.querySelectorAll('.nlinks a').forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+s.id));
+    }
+  });
+},{passive:true});
+
+function tM(){
+  const m=document.getElementById('mob'),h=document.getElementById('ham');
+  m.classList.toggle('open');
+  const sp=h.querySelectorAll('span');
+  if(m.classList.contains('open')){sp[0].style.transform='rotate(45deg) translate(5px,5px)';sp[1].style.opacity='0';sp[2].style.transform='rotate(-45deg) translate(5px,-5px)';}
+  else{sp[0].style.transform='';sp[1].style.opacity='';sp[2].style.transform='';}
+}
+function cM(){document.getElementById('mob').classList.remove('open');const sp=document.getElementById('ham').querySelectorAll('span');sp[0].style.transform='';sp[1].style.opacity='';sp[2].style.transform='';}
+window.addEventListener('resize',()=>{if(innerWidth>860)cM();});
+
+// ── REVEAL ─────────────────────────────────────
+const ro=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on');});},{threshold:.1,rootMargin:'0 0 -30px 0'});
+document.querySelectorAll('.r').forEach(el=>ro.observe(el));
+
+// ── PAYDEX ANIMATION ───────────────────────────
+function animPdx(fillId,numId,delay=600){
+  setTimeout(()=>{
+    const f=document.getElementById(fillId),n=document.getElementById(numId);
+    if(!f)return;let v=0;const t=82,d=2400,t0=performance.now();
+    function step(ts){const p=Math.min((ts-t0)/d,1),e=1-Math.pow(1-p,4);v=Math.round(e*t);f.style.width=(v/100*100)+'%';if(n)n.textContent=v;if(p<1)requestAnimationFrame(step);}
+    requestAnimationFrame(step);
+  },delay);
+}
+window.addEventListener('load',()=>{animPdx('pF','pN',800);animPdx('pFd','pNd',1000);});
+
+// ── COUNTER ANIMATION ──────────────────────────
+const co=new IntersectionObserver(e=>{
+  e.forEach(el=>{
+    if(!el.isIntersecting)return;
+    const t=el.target,cnt=parseInt(t.dataset.cnt||'0');
+    const pre=t.dataset.pre||'',suf=t.dataset.suf||'';
+    let v=0;const d=1600,t0=performance.now();
+    function step(ts){const p=Math.min((ts-t0)/d,1),ease=1-Math.pow(1-p,4);v=Math.round(ease*cnt);t.textContent=pre+v+suf;if(p<1)requestAnimationFrame(step);}
+    requestAnimationFrame(step);co.unobserve(el);
+  });
+},{threshold:.3});
+document.querySelectorAll('[data-cnt]').forEach(el=>co.observe(el));
+
+// ── PROGRESS BARS ──────────────────────────────
+const po=new IntersectionObserver(e=>{
+  e.forEach(x=>{if(!x.isIntersecting)return;x.target.querySelectorAll('.pf').forEach(f=>{setTimeout(()=>f.style.width=f.dataset.w+'%',200);});po.unobserve(x.target);});
+},{threshold:.2});
+document.querySelectorAll('.card,.tblw,section').forEach(el=>po.observe(el));
+
+// ── CAROUSEL ───────────────────────────────────
+const sw=document.getElementById('sw');const sdd=document.getElementById('sdd');let si=0;
+function bDots(){if(!sw||!sdd)return;sw.querySelectorAll('.swslide').forEach((_,i)=>{const b=document.createElement('button');b.className='swdot'+(i===0?' on':'');b.onclick=()=>goSl(i);sdd.appendChild(b);});}
+function goSl(idx){const items=sw.querySelectorAll('.swslide');if(items[idx]){sw.scrollTo({left:items[idx].offsetLeft,behavior:'smooth'});si=idx;uDots();}}
+function swN(){goSl(Math.min(si+1,sw.querySelectorAll('.swslide').length-1));}
+function swP(){goSl(Math.max(si-1,0));}
+function uDots(){sdd.querySelectorAll('.swdot').forEach((d,i)=>d.classList.toggle('on',i===si));}
+sw&&sw.addEventListener('scroll',()=>{const items=sw.querySelectorAll('.swslide');let cl=0,md=Infinity;items.forEach((it,i)=>{const d=Math.abs(it.offsetLeft-sw.scrollLeft);if(d<md){md=d;cl=i;}});if(cl!==si){si=cl;uDots();}},{passive:true});
+let tx=0;
+document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+document.addEventListener('touchend',e=>{const d=tx-e.changedTouches[0].clientX;if(Math.abs(d)>50&&e.target.closest('.sw')){d>0?swN():swP();}},{passive:true});
+bDots();
+
+// ── CHARTS ─────────────────────────────────────
+Chart.defaults.font.family="'DM Sans',sans-serif";Chart.defaults.color='#6b6780';
+function mkCharts(){
+  // Revenue Bar + Line
+  const rCtx=document.getElementById('revC');
+  if(rCtx)new Chart(rCtx,{type:'bar',data:{
+    labels:['M1','M2','M3','M4','M5','M6','M9','M12','M15','M18'],
+    datasets:[{label:'Revenue ($)',data:[900,1800,3500,5000,6500,9000,13500,22000,32000,45000],
+      backgroundColor:ctx=>{const g=ctx.chart.ctx.createLinearGradient(0,0,0,260);g.addColorStop(0,'rgba(124,58,237,.85)');g.addColorStop(1,'rgba(5,150,105,.45)');return g;},
+      borderRadius:7,borderSkipped:false,order:2},
+    {label:'Ganancia ($)',data:[875,1740,3400,4850,6300,8700,13000,21000,30800,43500],
+      type:'line',borderColor:'rgba(5,150,105,.8)',backgroundColor:'rgba(5,150,105,.08)',borderWidth:2.5,tension:.4,pointRadius:4,fill:true,order:1}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:11,padding:14,font:{size:11}}}},
+      scales:{x:{grid:{display:false},ticks:{font:{size:10}}},y:{grid:{color:'rgba(0,0,0,.05)'},ticks:{font:{size:10},callback:v=>v>=1000?'$'+(v/1000)+'K':'$'+v}}}}});
+  // Donut
+  const dCtx=document.getElementById('donC');
+  if(dCtx)new Chart(dCtx,{type:'doughnut',data:{
+    labels:['Net 30 SaaS','eCommerce','Consultoría','KDP/Gumroad'],
+    datasets:[{data:[55,18,20,7],backgroundColor:['#7c3aed','#059669','#d97706','#0284c7'],borderWidth:0,hoverOffset:6}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'65%',plugins:{legend:{position:'bottom',labels:{boxWidth:11,padding:12,font:{size:11}}}}}});
+  // PAYDEX Line
+  const pCtx=document.getElementById('pdxC');
+  if(pCtx)new Chart(pCtx,{type:'line',data:{
+    labels:['M0','M1','M2','M3','M4','M6','M9','M12','M18'],
+    datasets:[{label:'PAYDEX',data:[0,20,40,55,65,72,78,82,85],
+      borderColor:'#7c3aed',backgroundColor:'rgba(124,58,237,.08)',borderWidth:3,tension:.4,fill:true,
+      pointRadius:5,pointBackgroundColor:'#7c3aed',pointBorderColor:'#fff',pointBorderWidth:2},
+    {label:'Tier 2 (70)',data:[70,70,70,70,70,70,70,70,70],
+      borderColor:'#d97706',borderDash:[5,4],borderWidth:2,pointRadius:0,fill:false,backgroundColor:'transparent'}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:11,padding:12,font:{size:11}}}},
+      scales:{x:{grid:{display:false},ticks:{font:{size:10}}},y:{min:0,max:100,grid:{color:'rgba(0,0,0,.05)'},ticks:{font:{size:10},stepSize:20}}}}});
+}
+// Init charts when in view
+const chartObs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){mkCharts();chartObs.disconnect();}});},{threshold:.1});
+const numSec=document.getElementById('numeros');if(numSec)chartObs.observe(numSec);
+</script>
+</body>
+</html>

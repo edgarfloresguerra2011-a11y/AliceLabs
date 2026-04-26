@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiendas AliceLabs — Dropes & Equastore</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:#f5f5f0;}
+.hero{background:linear-gradient(135deg,#7c3aed,#059669);color:#fff;text-align:center;padding:60px 20px 40px;}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(28px,6vw,52px);font-weight:800;letter-spacing:-1px;}
+.hero p{font-size:16px;opacity:.85;margin-top:10px;max-width:500px;margin-left:auto;margin-right:auto;}
+.stores{display:flex;justify-content:center;gap:12px;margin-top:24px;flex-wrap:wrap;}
+.store-badge{background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.4);border-radius:100px;padding:8px 20px;font-weight:700;font-size:14px;}
+/* SECTIONS */
+.sec{padding:52px 20px;}
+@media(min-width:640px){.sec{padding:64px 40px;}}
+.sec-title{font-family:'Syne',sans-serif;font-size:clamp(22px,4vw,36px);font-weight:800;letter-spacing:-1px;margin-bottom:6px;}
+.sec-sub{font-size:14px;color:#666;margin-bottom:28px;}
+.inn{max-width:1000px;margin:0 auto;}
+/* DROPES */
+.dropes-sec{background:#fff;}
+.dropes-title{color:#7c3aed;}
+/* EQUASTORE */
+.equa-sec{background:#f0f0f0;}
+.equa-title{color:#059669;}
+/* AD CARDS */
+.ads-grid{display:grid;grid-template-columns:1fr;gap:16px;}
+@media(min-width:500px){.ads-grid{grid-template-columns:1fr 1fr;}}
+@media(min-width:800px){.ads-grid{grid-template-columns:1fr 1fr 1fr;}}
+.ad-card{border-radius:16px;padding:22px;position:relative;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.08);transition:transform .3s;}
+.ad-card:hover{transform:translateY(-4px);}
+.ad-card .num{font-family:'DM Sans',monospace;font-size:11px;font-weight:700;opacity:.5;margin-bottom:8px;letter-spacing:1px;text-transform:uppercase;}
+.ad-card h3{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;line-height:1.2;margin-bottom:10px;}
+.ad-card p{font-size:13px;line-height:1.6;opacity:.8;}
+.ad-cta{display:inline-block;margin-top:14px;padding:9px 18px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;transition:.2s;}
+/* Dropes card colors */
+.dc-1{background:linear-gradient(135deg,#ede9fe,#c4b5fd);}
+.dc-1 h3{color:#5b21b6;}
+.dc-1 .ad-cta{background:#7c3aed;color:#fff;}
+.dc-2{background:linear-gradient(135deg,#d1fae5,#6ee7b7);}
+.dc-2 h3{color:#065f46;}
+.dc-2 .ad-cta{background:#059669;color:#fff;}
+.dc-3{background:linear-gradient(135deg,#fef3c7,#fde68a);}
+.dc-3 h3{color:#92400e;}
+.dc-3 .ad-cta{background:#d97706;color:#fff;}
+.dc-4{background:linear-gradient(135deg,#ffe4e6,#fecdd3);}
+.dc-4 h3{color:#9f1239;}
+.dc-4 .ad-cta{background:#e11d48;color:#fff;}
+.dc-5{background:linear-gradient(135deg,#e0f2fe,#bae6fd);}
+.dc-5 h3{color:#075985;}
+.dc-5 .ad-cta{background:#0284c7;color:#fff;}
+/* Equastore card colors */
+.ec-1{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;}
+.ec-1 h3{color:#a5f3fc;}
+.ec-1 .ad-cta{background:#0891b2;color:#fff;}
+.ec-2{background:linear-gradient(135deg,#1e1b4b,#312e81);color:#fff;}
+.ec-2 h3{color:#a5b4fc;}
+.ec-2 .ad-cta{background:#6366f1;color:#fff;}
+.ec-3{background:linear-gradient(135deg,#052e16,#14532d);color:#fff;}
+.ec-3 h3{color:#86efac;}
+.ec-3 .ad-cta{background:#16a34a;color:#fff;}
+.ec-4{background:linear-gradient(135deg,#431407,#7c2d12);color:#fff;}
+.ec-4 h3{color:#fdba74;}
+.ec-4 .ad-cta{background:#ea580c;color:#fff;}
+.ec-5{background:linear-gradient(135deg,#1e293b,#334155);color:#fff;}
+.ec-5 h3{color:#e2e8f0;}
+.ec-5 .ad-cta{background:#7c3aed;color:#fff;}
+/* METRICS */
+.metrics{background:var(--bg,#7c3aed);padding:40px 20px;text-align:center;}
+.metrics-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:700px;margin:0 auto;}
+@media(min-width:600px){.metrics-grid{grid-template-columns:repeat(4,1fr);}}
+.met{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:16px;}
+.met-n{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:#fff;}
+.met-l{font-size:11px;color:rgba(255,255,255,.7);margin-top:3px;}
+/* CTA FINAL */
+.cta-section{background:linear-gradient(135deg,#059669,#7c3aed);padding:52px 20px;text-align:center;color:#fff;}
+.cta-section h2{font-family:'Syne',sans-serif;font-size:clamp(24px,5vw,42px);font-weight:800;letter-spacing:-1px;margin-bottom:10px;}
+.cta-section p{font-size:15px;opacity:.85;max-width:500px;margin:0 auto 28px;}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn-wa{background:#25d366;color:#fff;padding:14px 28px;border-radius:12px;font-size:15px;font-weight:700;text-decoration:none;transition:.3s;}
+.btn-wa:hover{background:#16a34a;transform:translateY(-2px);}
+.btn-web{background:rgba(255,255,255,.15);color:#fff;border:2px solid rgba(255,255,255,.4);padding:12px 26px;border-radius:12px;font-size:15px;font-weight:700;text-decoration:none;transition:.3s;}
+.btn-web:hover{background:rgba(255,255,255,.25);}
+footer{background:#0f0e17;color:rgba(255,255,255,.4);text-align:center;padding:24px;font-size:12px;}
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>Compra inteligente.<br>Envios desde USA.</h1>
+  <p>Productos de calidad entregados en 3–7 dias directamente a tu puerta.</p>
+  <div class="stores">
+    <a href="https://dropes.shop" target="_blank" class="store-badge">dropes.shop</a>
+    <a href="https://equastore.com" target="_blank" class="store-badge">equastore.com</a>
+  </div>
+</div>
+
+<!-- DROPES -->
+<section class="sec dropes-sec">
+<div class="inn">
+  <h2 class="sec-title dropes-title">dropes.shop</h2>
+  <p class="sec-sub">Productos para tu hogar, estilo de vida y mas — enviados desde USA</p>
+  <div class="ads-grid">
+    <div class="ad-card dc-1">
+      <div class="num">Ad 01</div>
+      <h3>El futuro de las compras llega a ti</h3>
+      <p>Ofertas exclusivas con envios rapidos desde Estados Unidos. Todo lo que necesitas en un solo lugar.</p>
+      <a href="https://dropes.shop" target="_blank" class="ad-cta">Comprar Ahora</a>
+    </div>
+    <div class="ad-card dc-2">
+      <div class="num">Ad 02</div>
+      <h3>Entrega en 3-7 dias, garantizado</h3>
+      <p>Pedidos desde USA directamente a tu puerta. Sin demoras, sin excusas. Tu compra llega rapido.</p>
+      <a href="https://dropes.shop" target="_blank" class="ad-cta">Ver Productos</a>
+    </div>
+    <div class="ad-card dc-3">
+      <div class="num">Ad 03</div>
+      <h3>Precios que te sorprenderan</h3>
+      <p>Descuentos reales en miles de productos. Compramos directo para que tu ahorres mas.</p>
+      <a href="https://dropes.shop" target="_blank" class="ad-cta">Ver Ofertas</a>
+    </div>
+    <div class="ad-card dc-4">
+      <div class="num">Ad 04</div>
+      <h3>Para tu hogar, para tu familia</h3>
+      <p>Desde accesorios hasta articulos del hogar. Calidad garantizada, precios accesibles desde USA.</p>
+      <a href="https://dropes.shop" target="_blank" class="ad-cta">Explorar Tienda</a>
+    </div>
+    <div class="ad-card dc-5">
+      <div class="num">Ad 05</div>
+      <h3>La mejor seleccion, al mejor precio</h3>
+      <p>Miles de productos seleccionados especialmente para la comunidad latina en USA. Envio gratis en pedidos.</p>
+      <a href="https://dropes.shop" target="_blank" class="ad-cta">Descubrir</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- METRICS DROPES -->
+<div class="metrics" style="--bg:#7c3aed;">
+  <div class="metrics-grid">
+    <div class="met"><div class="met-n">3-7d</div><div class="met-l">Entrega desde USA</div></div>
+    <div class="met"><div class="met-n">$0</div><div class="met-l">Sin cargo por importar</div></div>
+    <div class="met"><div class="met-n">1000+</div><div class="met-l">Productos disponibles</div></div>
+    <div class="met"><div class="met-n">24/7</div><div class="met-l">Soporte al cliente</div></div>
+  </div>
+</div>
+
+<!-- EQUASTORE -->
+<section class="sec equa-sec">
+<div class="inn">
+  <h2 class="sec-title equa-title">equastore.com</h2>
+  <p class="sec-sub">Gadgets, electronica y accesorios tech desde bodegas en USA</p>
+  <div class="ads-grid">
+    <div class="ad-card ec-1">
+      <div class="num" style="opacity:.4;">Ad 01</div>
+      <h3>Tech sin limites, precio accesible</h3>
+      <p>Gadgets, electronicos y accesorios de ultima generacion enviados directamente desde USA.</p>
+      <a href="https://equastore.com" target="_blank" class="ad-cta">Comprar Ahora</a>
+    </div>
+    <div class="ad-card ec-2">
+      <div class="num" style="opacity:.4;">Ad 02</div>
+      <h3>Los mejores gadgets del mercado</h3>
+      <p>Smartwatches, auriculares y cables de calidad. Tecnologia que mejora tu dia a dia desde USA.</p>
+      <a href="https://equastore.com" target="_blank" class="ad-cta">Ver Gadgets</a>
+    </div>
+    <div class="ad-card ec-3">
+      <div class="num" style="opacity:.4;">Ad 03</div>
+      <h3>Camaras y accesorios pro</h3>
+      <p>Captura cada momento con el equipo correcto. Seleccion curada de accesorios fotograficos desde USA.</p>
+      <a href="https://equastore.com" target="_blank" class="ad-cta">Ver Camaras</a>
+    </div>
+    <div class="ad-card ec-4">
+      <div class="num" style="opacity:.4;">Ad 04</div>
+      <h3>Smartwatches desde $19.99</h3>
+      <p>Lleva la tecnologia en tu muneca sin gastar una fortuna. Modelos para todos los estilos en stock USA.</p>
+      <a href="https://equastore.com" target="_blank" class="ad-cta">Ver Smartwatches</a>
+    </div>
+    <div class="ad-card ec-5">
+      <div class="num" style="opacity:.4;">Ad 05</div>
+      <h3>Cables y cargadores premium</h3>
+      <p>Deja de comprar cables que se rompen. Calidad garantizada, compatibles con todos tus dispositivos.</p>
+      <a href="https://equastore.com" target="_blank" class="ad-cta">Ver Cables</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- METRICS EQUASTORE -->
+<div class="metrics" style="--bg:#059669;">
+  <div class="metrics-grid">
+    <div class="met"><div class="met-n">500+</div><div class="met-l">Productos tech</div></div>
+    <div class="met"><div class="met-n">USA</div><div class="met-l">Bodega local</div></div>
+    <div class="met"><div class="met-n">5★</div><div class="met-l">Calificacion promedio</div></div>
+    <div class="met"><div class="met-n">30d</div><div class="met-l">Garantia de devolucion</div></div>
+  </div>
+</div>
+
+<!-- CTA FINAL -->
+<div class="cta-section">
+  <h2>Listo para comprar?</h2>
+  <p>Visita nuestras tiendas o contactanos por WhatsApp para ayudarte con tu pedido.</p>
+  <div class="cta-btns">
+    <a href="https://wa.me/593958917053?text=Hola%2C%20quiero%20hacer%20un%20pedido" target="_blank" class="btn-wa">WhatsApp +593 958 917 053</a>
+    <a href="https://dropes.shop" target="_blank" class="btn-web">dropes.shop</a>
+    <a href="https://equastore.com" target="_blank" class="btn-web">equastore.com</a>
+  </div>
+</div>
+
+<footer>AliceLabs LLC &copy; 2026 &mdash; 30 N Gould St Ste N, Sheridan WY 82801 &mdash; contact@alicelabs.site</footer>
+</body>
+</html>
